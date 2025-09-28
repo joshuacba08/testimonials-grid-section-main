@@ -1,0 +1,138 @@
+@import url(https://fonts.googleapis.com/css?family=Barlow+Semi+Condensed:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+
+:root {
+  /*Colors*/
+  --purple-50: hsl(260, 100%, 95%);
+  --purple-300: hsl(264, 82%, 80%);
+  --purple-500: hsl(263, 55%, 52%);
+
+  --white: hsl(0, 0%, 100%);
+  --grey-100: hsl(214, 17%, 92%);
+  --grey-200: hsl(0, 0%, 81%);
+  --grey-400: hsl(224, 10%, 45%);
+  --grey-500: hsl(217, 19%, 35%);
+  --dark-blue: hsl(219, 29%, 14%);
+  --black: hsl(0, 0%, 7%);
+
+  /*Typography*/
+  --font-family: "Barlow Semi Condensed", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--grey-100);
+  color: var(--grey-500);
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.main-container {
+  width: 100%;
+  min-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-container {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid__item {
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  border-radius: 12px;
+  color: var(--white);
+  -webkit-box-shadow: 4px 4px 14px 0px rgba(66, 68, 90, 0.26);
+  -moz-box-shadow: 4px 4px 14px 0px rgba(66, 68, 90, 0.26);
+  box-shadow: 4px 4px 14px 0px rgba(66, 68, 90, 0.26);
+}
+
+.grid__item:nth-child(1) {
+  background-color: var(--purple-500);
+}
+
+.grid__item:nth-child(2) {
+  background-color: var(--grey-500);
+}
+
+.grid__item:nth-child(3) {
+  background-color: var(--white);
+  color: var(--grey-500);
+}
+
+.grid__item:nth-child(4) {
+  background-color: var(--dark-blue);
+}
+
+.grid__item:nth-child(5) {
+  background-color: var(--white);
+  color: var(--grey-500);
+}
+
+.grid__item .author-info {
+  display: flex;
+  gap: 1rem;
+}
+
+.grid__item .author-info .author-info__img {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ffffff4a;
+  border-radius: 50%;
+}
+
+.grid__item .item-title {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 1.2rem 0;
+}
+
+.grid__item .item-paragraph {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.attribution {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.8rem;
+}
+
+@media (min-width: 1024px) {
+  .grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 360px);
+  }
+
+  .grid__item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .grid__item:nth-child(4) {
+    grid-column-start: 2;
+    grid-column-end: 4;
+  }
+
+  .grid__item:nth-child(5) {
+    /* Kira Whittle */
+    grid-row-start: 1;
+    grid-row-end: 3;
+    grid-column-start: 4;
+  }
+}
